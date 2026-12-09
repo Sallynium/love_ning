@@ -151,7 +151,8 @@ textarea:focus, input:focus { border-color: var(--rose); }
 .share-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; font-weight: 700; margin-bottom: 14px; }
 .share-persona { font-size: 12.5px; font-weight: 600; color: var(--rose-deep); background: #fbeef0; padding: 3px 10px; border-radius: 99px; }
 .share-block { background: #fff6f1; border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; }
-.share-block:nth-child(3) { background: #f5f1ff; }
+.share-block:nth-child(3) { background: #eef8f2; }
+.share-block:nth-child(4) { background: #f5f1ff; }
 .share-block h4 { margin: 0 0 6px; font-size: 15px; }
 .share-block p { margin: 0; font-size: 14.5px; }
 #r-code { color: var(--rose-deep); }

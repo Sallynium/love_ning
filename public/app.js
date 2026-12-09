@@ -48,7 +48,9 @@
     $('progress-bar').style.width = `${(state.idx / QUESTIONS.length) * 100}%`;
     $('q-emoji').textContent = q.emoji;
     $('q-text').textContent = q.text;
-    $('mode-hint').textContent = state.mode === 'B' ? '💭 試著帶入你和「那個人」的相處情境' : '';
+    $('mode-hint').textContent = state.mode === 'B'
+      ? '💭 試著帶入你和「那個人」的相處情境'
+      : '💭 題目中的「他」，可以想像成你理想中的對象，或過去印象深刻的人';
 
     const box = $('q-options'); box.innerHTML = '';
     q.options.forEach(o => {
@@ -137,6 +139,7 @@
     $('s-title').textContent = r.personaTitle;
     const tags = $('r-needs'); tags.innerHTML = '';
     (r.coreNeeds || []).forEach(n => { const s = document.createElement('span'); s.className = 'tag'; s.textContent = '# ' + n; tags.appendChild(s); });
+    $('r-attraction').textContent = r.attractionInsight;
     $('r-analysis').textContent = r.analysis;
     $('r-formula').textContent = r.communicationFormula;
     $('r-code').textContent = state.secretCode;
@@ -156,7 +159,8 @@
     const r = state.report;
     const text = `📖 我的關係使用說明書\n` +
       `【${r.personaTitle}】 ${r.coreNeeds.map(n => '#' + n).join(' ')}\n\n` +
-      `💬 跟我溝通的小公式\n${r.communicationFormula}\n\n` +
+      `🌿 我怎麼消化情緒、喜歡怎麼被陪伴\n${r.analysis}\n\n` +
+      `💬 跟我溝通最有效的方式\n${r.communicationFormula}\n\n` +
       `🔐 我們的安全暗號：${state.secretCode}\n${r.secretCodeGuide}\n\n` +
       `也來測測你的：${location.origin}/`;
     copy(text, '說明書文字已複製 💌');
