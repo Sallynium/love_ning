@@ -1,0 +1,12 @@
+{
+  "name": "love-ning",
+  "version": "2.0.0",
+  "private": true,
+  "description": "你的關係使用說明書：關係需求探索與情感確認測驗",
+  "scripts": {
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
