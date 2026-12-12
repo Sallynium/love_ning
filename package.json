@@ -4,7 +4,8 @@
   "private": true,
   "description": "你的關係使用說明書：關係需求探索與情感確認測驗",
   "scripts": {
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "test": "node --test"
   },
   "engines": {
     "node": ">=20"

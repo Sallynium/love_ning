@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>你的關係使用說明書｜輕鬆心理小測驗</title>
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -15,7 +15,7 @@
       <div class="hero-emoji">🌷</div>
       <h1>你的關係使用說明書</h1>
       <p class="lead">探索你在關係裡的真實需求與安全邊界。</p>
-      <p class="sub">6 個生活小情境 · 約 3 分鐘 · 沒有標準答案</p>
+      <p class="sub">12 個生活小情境 · 約 5 分鐘 · 沒有標準答案</p>
 
       <div class="mode-group" role="radiogroup" aria-label="選擇測驗模式">
         <button class="mode-card" data-mode="A" role="radio" aria-checked="false">
@@ -37,14 +37,13 @@
     <!-- 測驗題 -->
     <section id="screen-quiz" class="screen">
       <div class="progress-wrap">
-        <div class="progress-label"><span id="q-count">1 / 5</span><span id="q-dim"></span></div>
+        <div class="progress-label"><span id="q-chapter"></span><span id="q-count"></span></div>
         <div class="progress"><div id="progress-bar"></div></div>
       </div>
       <div class="card quiz-card" id="quiz-card">
-        <div class="q-emoji" id="q-emoji"></div>
+        <div class="q-head"><span class="q-emoji" id="q-emoji"></span><span class="q-dim" id="q-dim"></span></div>
         <h2 id="q-text"></h2>
-        <p class="mode-hint" id="mode-hint"></p>
-        <div class="options" id="q-options"></div>
+        <div id="q-body"></div>
         <details class="note" id="note-wrap">
           <summary>✏️ 想補充真實反應？（選填）</summary>
           <textarea id="q-note" maxlength="50" rows="2" placeholder="例如：如果是他的話，我其實會先等一下…"></textarea>
@@ -57,26 +56,30 @@
       </div>
     </section>
 
-    <!-- 安全暗號設計器 -->
-    <section id="screen-secret" class="screen">
+    <!-- 章節小回饋 -->
+    <section id="screen-chapter" class="screen">
+      <div class="card gradient center chapter-card">
+        <div class="hero-emoji" id="ch-emoji"></div>
+        <p class="badge-kicker" id="ch-kicker"></p>
+        <p class="chapter-line" id="ch-line"></p>
+        <button class="btn primary" id="btn-continue"></button>
+      </div>
+    </section>
+
+    <!-- 戀愛小錦囊 -->
+    <section id="screen-tips" class="screen">
       <div class="card">
-        <div class="q-emoji">🔐</div>
-        <h2>設計你的「安全暗號」</h2>
-        <p class="sub left">當你或對方有情緒、需要獨處時，用一個可愛的小暗號告訴彼此：<br><b>「我還在，只是需要一點空間。」</b></p>
+        <div class="q-emoji">👝</div>
+        <h2>挑一個戀愛小錦囊</h2>
+        <p class="sub left">現在的你，最想要哪方面的小提示？<br>結果頁會有三個專屬於你的建議。</p>
+        <div class="rank" id="topics"></div>
 
-        <p class="label">挑一個靈感，或自己發明：</p>
-        <div class="chips" id="chips"></div>
-
-        <label class="label" for="secret-code">我的暗號</label>
-        <input id="secret-code" maxlength="50" placeholder="例如：傳一張企鵝貼圖、說「嘎嘎」" />
-        <div class="counter"><span id="code-count">0</span>/50</div>
-
-        <label class="label" for="secret-meaning">收到暗號時，希望對方怎麼做？（選填）</label>
-        <input id="secret-meaning" maxlength="50" placeholder="例如：回一顆愛心就好，不用追問" />
-        <div class="counter"><span id="meaning-count">0</span>/50</div>
+        <label class="label" for="status">想說說目前的狀況嗎？（選填）</label>
+        <input id="status" maxlength="50" placeholder="例如：常聊天，但還沒約出去過" />
+        <div class="counter"><span id="status-count">0</span>/50</div>
       </div>
       <div class="nav">
-        <button class="btn ghost" id="btn-secret-back">← 回到題目</button>
+        <button class="btn ghost" id="btn-tips-back">← 回到題目</button>
         <button class="btn primary" id="btn-submit" disabled>生成我的說明書 ✨</button>
       </div>
     </section>
@@ -104,6 +107,12 @@
         <p id="r-attraction"></p>
       </div>
 
+      <div class="card tips-card">
+        <h3>👝 你的戀愛小錦囊</h3>
+        <p class="tips-topic"><span class="q-dim" id="r-topic"></span><span class="tips-private">只給你看，不會出現在圖卡裡</span></p>
+        <ol id="r-tips"></ol>
+      </div>
+
       <div class="share-card" id="share-card">
         <div class="share-head">
           <span>📖 我的關係使用說明書</span>
@@ -117,15 +126,11 @@
           <h4>💬 跟我溝通最有效的方式</h4>
           <p id="r-formula"></p>
         </div>
-        <div class="share-block">
-          <h4>🔐 我們的安全暗號：<span id="r-code"></span></h4>
-          <p id="r-guide"></p>
-        </div>
         <div class="share-foot">— 來自「你的關係使用說明書」小測驗 —</div>
       </div>
 
       <div class="actions">
-        <button class="btn primary" id="btn-save-img">📸 下載說明書圖卡</button>
+        <button class="btn primary" id="btn-save-img">📸 儲存說明書圖卡</button>
         <button class="btn soft" id="btn-copy-text">📋 複製說明書文字</button>
         <button class="btn soft" id="btn-copy-link">🔗 複製分享連結</button>
         <button class="btn ghost" id="btn-restart">↺ 重新測驗</button>
@@ -143,9 +148,17 @@
     </section>
   </main>
 
+  <!-- 手機存圖：顯示圖片讓人長按儲存 -->
+  <div id="img-view" class="img-view" role="dialog" aria-modal="true" aria-label="說明書圖卡" hidden>
+    <p>長按圖片就能儲存或分享 📸</p>
+    <img id="img-view-pic" alt="我的關係使用說明書圖卡" />
+    <button class="btn soft" id="btn-img-close">關閉</button>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+  <script src="scoring.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>
