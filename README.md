@@ -40,7 +40,7 @@ node server.js
 3. **Environment Variables** 加入 `GEMINI_API_KEY`（在 https://aistudio.google.com/apikey 申請）
 4. Deploy。之後每次 push 到 `main` 都會自動更新
 
-可選環境變數：`GEMINI_MODEL`（預設 gemini-2.5-flash）、`RATE_LIMIT_PER_HOUR`（預設 3）、`DAILY_CAP`（預設 200）
+可選環境變數：`GEMINI_MODEL`（預設 gemini-2.5-flash）、`GEMINI_FALLBACK_MODEL`（備援，預設 gemini-2.5-flash-lite）、`RATE_LIMIT_PER_HOUR`（預設 3）、`DAILY_CAP`（預設 200）
 
 ## Token 防護
 
